@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+    <head>
+        <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500&display=swap" rel="stylesheet">
+        <link rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+        <link href="/static/styles.css" rel="stylesheet">
+        <title>Birthdays</title>
+
+        <script>
+
+            document.addEventListener('DOMContentLoaded', () => {
+                const queryButtons = document.querySelectorAll('.delBtn, .confirmEdit');
+
+                queryButtons.forEach(button => {
+                    button.addEventListener('click', function() {
+                        collectRowData(this);
+                    });
+                });
+
+            });
+
+            function collectRowData(button) {
+                const parentRow = button.closest('tr');
+                const date = parentRow.querySelectorAll('td')[1];
+                const name = parentRow.querySelectorAll('td')[0];
+
+                const nameInput = document.createElement('input');
+                nameInput.type = 'hidden';
+                nameInput.name = 'currentName';
+                nameInput.value = name.innerText;
+
+                const dateInput = document.createElement('input');
+                dateInput.type = 'hidden';
+                dateInput.name = 'currentDate';
+                dateInput.value = date.innerText;
+
+                const actionInput = document.createElement('input');
+                actionInput.type = 'hidden';
+                if (button.classList.contains('confirmEdit')) {
+                    actionInput.name = 'editBirthday';
+                } else {
+                    actionInput.name = 'deleteBirthday';
+                }
+                actionInput.value = '';
+
+                const parentForm = button.closest('form');
+
+                parentForm.appendChild(nameInput);
+                parentForm.appendChild(dateInput);
+                parentForm.appendChild(actionInput);
+
+            }
+
+            function makeDateEditable(button) {
+                const parentRow = button.closest('tr');
+                const date = parentRow.querySelectorAll('td')[1];
+                date.contentEditable = true;
+
+                button.style.display = "none";
+                parentRow.querySelector(".cancelEdit").style.display = "block";
+                parentRow.querySelector(".confirmEdit").style.display = "block";
+            }
+
+
+
+        </script>
+
+    </head>
+
+    <body>
+        <div class="header">
+            <h1>Birthdays</h1>
+        </div>
+        <div class="container">
+            <div class="section">
+
+                <h2>Add a Birthday</h2>
+                <form action="/" method="POST">
+                    <input placeholder="Name" name="name">
+                    <input type="text" name="birthday" placeholder="DD/MM">
+                    <button name="addBirthday" type="submit">Add</button>
+                </form>
+            </div>
+
+            <div class="section">
+
+                <h2>All Birthdays</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Birthday</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for birthday in birthdays %}
+                        <tr>
+                            <td>
+                                {{birthday['name']}}
+                            </td>
+                            <td>
+                                {{birthday["day"]}}/{{birthday["month"]}}
+                            </td>
+                            <td>
+                                <div
+                                    style="display: flex; align-items: center;justify-content: center;align-content: space-between;">
+                                    <form action="/" method="POST">
+                                        <button style="display: none;" class="confirmEdit"
+                                            type="submit">✔️</button>
+                                    </form>
+                                    <form action="/" method="GET">
+                                        <button style="display: none;" class="cancelEdit" type="submit">❌</button>
+                                    </form>
+                                    <button name="editBirthday" id="editBtn"
+                                        onclick="return makeDateEditable(this);">✏️</button>
+                                    <form action="/" method="POST">
+                                        <button name="deleteBirthday" type="submit" class="btn delBtn"><i
+                                                class="fa fa-trash"></i></button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </body>
+
+</html>

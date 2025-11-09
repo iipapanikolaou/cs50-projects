@@ -1,0 +1,40 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    History
+{% endblock %}
+
+{% block main %}
+<div class="d-flex justify-content-center my-4">
+  <table class="table table-bordered table-striped table-hover shadow-sm rounded-3" style="width: 80%;">
+    <thead class="table-primary text-center align-middle">
+      <tr>
+        <th>Type</th>
+        <th>Symbol</th>
+        <th>Shares</th>
+        <th>Price</th>
+        <th>Date</th>
+      </tr>
+    </thead>
+    <tbody class="align-middle text-center">
+      {% for transaction in transactions %}
+      <tr>
+        <td >
+          {% if transaction["transaction_type"] == "BUY" %}
+            <span class="text-success fw-semibold">Buy</span>
+          {% elif transaction["transaction_type"] == "SELL" %}
+            <span class="text-danger fw-semibold">Sell</span>
+          {% else %}
+            {{ transaction["transaction_type"] }}
+          {% endif %}
+        </td>
+        <td>{{ transaction["symbol"] }}</td>
+        <td>{{ transaction["shares"] | abs }}</td>
+        <td>{{ transaction["price"] | float | usd }}</td>
+        <td>{{ transaction["created_at"] }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

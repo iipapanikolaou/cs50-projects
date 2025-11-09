@@ -1,0 +1,11 @@
+sort1 uses: Bubble
+
+How do you know?: The bubble sort algorithm can be efficient if the data is already sorted. Sort3’s performance was excellent with sorted data but poor with random or reversed data. This suggests that, when given sorted data, bubble sort detected the order and completed early without additional comparisons.
+
+sort2 uses: Merge
+
+How do you know?: The merge sort algorithm is known for its efficiency and fast time complexity. Sort2 demonstrated the shortest running time in all scenarios, indicating it likely uses merge sort.
+
+sort3 uses: Selection
+
+How do you know?: The selection sort algorithm has a relatively slow running time in terms of time complexity, regardless of whether the data is sorted. Sort1 was consistently slow across all possible scenarios, even when the data was already sorted.

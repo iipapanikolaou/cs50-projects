@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+
+<html lang="en">
+    <head>
+        <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500&display=swap" rel="stylesheet">
+        <link href="styles.css" rel="stylesheet">
+        <title>Trivia!</title>
+        <script>
+
+            document.addEventListener("DOMContentLoaded", (event) => {
+
+                let incorrectBtns = document.querySelectorAll('.incorrect');
+                for (let i = 0; i<incorrectBtns.length;i++) {
+                    incorrectBtns[i].addEventListener("click", function() {
+
+
+                            incorrectBtns[i].parentElement.querySelectorAll('button').forEach(b => {
+                            b.style.backgroundColor = '';
+                            });
+
+                            let h4Element = incorrectBtns[i].parentElement.querySelector('h4');
+                            h4Element.innerHTML = 'Incorrect!';
+
+                            incorrectBtns[i].style.backgroundColor = 'red';
+
+                    });
+                }
+
+                let correctBtns = document.querySelectorAll('.correct');
+                for (let i = 0; i<correctBtns.length;i++) {
+                    correctBtns[i].addEventListener("click", function() {
+
+                            correctBtns[i].parentElement.querySelectorAll('button').forEach(b => {
+                            b.style.backgroundColor = '';
+                            });
+
+                        let h4Element = correctBtns[i].parentElement.querySelector('h4');
+                        h4Element.innerHTML = 'Correct!';
+
+                        correctBtns[i].style.backgroundColor = 'green';
+
+                    });
+                }
+
+                let freeResponseBtns = document.querySelectorAll('.freeResponseBtns');
+                for (let i = 0; i<freeResponseBtns.length;i++) {
+                    freeResponseBtns[i].addEventListener("click", function() {
+
+                        let h4Element = freeResponseBtns[i].parentElement.querySelector('h4');
+                        let inputElement = freeResponseBtns[i].parentElement.querySelector('input');
+
+                        if (inputElement.value.toLowerCase() == 'santorini') {
+                            inputElement.style.backgroundColor = 'green';
+                            h4Element.innerHTML = 'Correct!';
+                        } else {
+                            inputElement.style.backgroundColor = 'red';
+                            h4Element.innerHTML = 'Incorrect!';
+                        }
+
+                    });
+                }
+
+
+
+            });
+
+        </script>
+    </head>
+    <body>
+        <div class="header">
+            <h1>Trivia!</h1>
+        </div>
+
+        <div class="container">
+            <div class="section">
+                <h2>Part 1: Multiple Choice </h2>
+                <hr>
+                <h3>What part of an atom carries a positive charge?</h3>
+                <button class="incorrect" type="submit">Electron</button>
+                <button class="incorrect" type="submit">Neutron</button>
+                <button class="correct" type="submit">Proton</button>
+                <button class="incorrect" type="submit">Nucleus</button>
+                <h4></h4>
+            </div>
+
+            <div class="section">
+                <h2>Part 2: Free Response</h2>
+                <hr>
+                <h3>Which island is theorized by Plato to host the empire of Atlantis ?</h3>
+                <input type="text" placeholder="Island name">
+                <button class = "freeResponseBtns" type="submit" >Check answer!</button>
+                <h4></h4>
+            </div>
+
+            <div class="section">
+                <h2>Part 3: Free Response</h2>
+                <hr>
+                <h3>What number was the Apollo mission that successfully put a man on the moon for the first time in human history?</h3>
+                <button class="correct" type="submit">Apollo 11</button>
+                <button class="incorrect" type="submit">Apollo 12</button>
+                <button class="incorrect" type="submit">Apollo 13</button>
+                <h4></h4>
+            </div>
+        </div>
+    </body>
+</html>

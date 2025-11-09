@@ -1,0 +1,79 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Main Page
+{% endblock %}
+
+{% block main %}
+
+<div class="d-flex justify-content-between align-items-center my-4" style="width: 90%; margin: auto;">
+    <div></div> <!-- Empty div to push the button to the right -->
+    {%if edit_mode %}
+      <a href="/" class="btn btn-danger">Cancel</a>
+    {% else %}
+    <div>
+      <a href="/?edit-mode=buy" class="btn btn-primary">Buy</a>
+      <a href="/?edit-mode=sell" class="btn btn-primary">Sell</a>
+    </div>
+    {% endif %}
+</div>
+
+<div class="d-flex justify-content-center my-4">
+  <table class="table table-bordered table-striped table-hover shadow-sm rounded-3" style="width: 90%">
+    <thead class="table-primary text-center align-middle">
+      <tr>
+        <th>Symbol</th>
+        <th>Shares</th>
+        <th>Price</th>
+        <th>Total</th>
+        {% if edit_mode %}
+        <th>Quantity</th>
+        {% endif %}
+      </tr>
+    </thead>
+    <tbody class="align-middle text-center">
+      {% for stock in stockPortfolio %}
+      <tr class="fw-semibold">
+        <td>{{ stock["symbol"] }}</td>
+        <td>{{ stock["shares"] | int | abs }}</td>
+        <td>{{ stock["price"] | float | usd }}</td>
+        <td>{{ ((stock["shares"] | int | abs) * (stock["price"] | float)) | usd }}</td>
+        {% if edit_mode %}
+        <td style="white-space: nowrap;">
+          <form action="/{{ edit_mode }}" method="POST" class="d-flex gap-2 justify-content-center">
+            {% if edit_mode == "sell" %}
+              <select name="shares" class="form-select form-select-sm text-center w-auto">
+                {% for i in range(stock["shares"] | int) %}
+                  <option value="{{ stock['shares'] | int - i }}">{{ stock["shares"] | int - i }}</option>
+                {% endfor %}
+              </select>
+            {% else %}
+              <input type="number" name="shares" class="form-control form-control-sm text-center w-auto" min="1">
+            {% endif %}
+            <input type="hidden" name="symbol" value="{{ stock['symbol'] }}">
+            <button type="submit" class="btn btn-primary btn-sm">{{ edit_mode|capitalize }}</button>
+          </form>
+        </td>
+        {% endif %}
+      </tr>
+      {% endfor %}
+      <tr class="table-light fw-semibold">
+        <td colspan="2"></td>
+        <td class="fw-bold">Cash</td>
+        <td>{{ userCash | float | usd }}</td>
+      </tr>
+      <tr class="table-info fw-semibold">
+        <td colspan="2"></td>
+        <td class="fw-bold">Total</td>
+        <td>
+          {% if userTotalBalance | float > 10000 %}
+            <span class="text-success fw-bold">{{ userTotalBalance | float | usd }} ({{"%0.2f" | format(((userTotalBalance | float / 10000) - 1) * 100)}}%)</span>
+          {% else %}
+            <span class="text-danger fw-bold">{{ userTotalBalance | float | usd }} ({{"%0.2f" | format(((userTotalBalance | float / 10000) - 1) * 100)}}%)</span>
+          {% endif %}
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+{% endblock %}

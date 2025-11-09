@@ -1,0 +1,34 @@
+First question:
+
+First of all, we should calculate the average energy, valence, and danceability of the person’s top 100 songs from the past year.
+
+By running query: "SELECT AVG(energy),AVG(valence),AVG(danceability) FROM songs;" we get the below results:
+
+Average energy: 0.65906
+Average valence: 0.484443
+Average danceability: 0.71646
+
+Based on the results i would say that the person is looking for songs that will spice up their day and entertain them.
+They do not want to dance but instead perform their funny quirky dance moves either in the house or in car.
+The choices of the songs gives me the feeling that the person want to escape from when they hear a song and take a break from all the problems that they face in their everyday life.
+Nothing too special, nothing too loud. Just the right tone to get by their day.
+
+We also notice that they do not have a preference on the musical positivity of the songs they hear. They prefer an above average energetic song that does not move their emotions to the extreme.
+
+Having said al that, i think that the person's AUdio AUra falls under the Purple category.
+
+
+Second question:
+
+A true representation of a person's aura i think it would involve more complex weighted mathematical calculation. However the main objective is not to create a thesis but a simple and fast calculcation of a person's musical tendence and taste.
+
+The way that the peron;'s aura was callculated on the first question is a great start to get a sense of the person's taste.
+
+However, in our analysis we could add a few more parameters that would probably extract a more accurate represantation.
+
+In addition to the existing three parameters, i would add first of all a metric of the percentage, in a scale of 0-1, of the time the singer sings. Does the song focuses on vocals? Is the background music loud enough to be at par with the loudness of the singers voice? Is there a significant background music?
+
+Next, i think a mandatory parameter is to include a metric about the tempo of the songs. Is it fast ? Is it slow? It would give us a powerful insight if it were analyzed with the danceability score in mind. It would provide us with the type of music that the person's is listening. Does the eprson listen to hispanic traditional songs or is it just EDM music ?
+
+
+

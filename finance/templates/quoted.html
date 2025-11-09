@@ -1,0 +1,15 @@
+{% extends "layout.html" %}
+
+
+{% block title %}
+Quoted
+{% endblock %}
+
+{% block main %}
+<section>
+    <center>
+        <h1>{{fetchedData['name']}} ({{fetchedData['symbol']}})</h1>
+        <h3>{{fetchedData['price'] | usd}}</h2>
+    </center>
+</section>
+{% endblock %}

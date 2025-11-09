@@ -1,0 +1,7 @@
+HTML tags used: html, head, link, script, title, body, div, img, h1, h3, h5, br, form, input, table, tr, th, td
+CSS properties used: max-width, margin, background-color, font-family, color, display, align-items, justify-content, margin-top, padding, height, overflow, flex, flex-direction, max-height, width, object-fit, background-color, text-align, padding-top, padding-bottom, margin-left, margin-right
+
+
+Boostrap: I chose to used bootstrap to style the tables on two of my pages (orders.html and buy_pizza.html) and the form,list,inputs and buttons on the account.html. I also used it to style the button on the orders html page.
+
+Javascript: I used js on three of my pages. On the buy_pizza.html i used javascript to inform the user that his/her order is placed by displaying an alert. On the orders.html i used it to fill randomly the main table which shows the last order as i did not have the ability to use sql databases on this problem. On the account.html i used it to simulate a Change password process by hypothesizing that the original password is 1234. Based on the users input for old password, an alert is poppped to inform the user whether its password is changed successfully or not.
